@@ -12,6 +12,8 @@
 | `GET /douyu/{room_id}` | 斗鱼直播间解析（默认 `rate=0` 原画，支持热读取登录 Cookie 解锁原画） |
 | `GET /bililive.m3u` | B 站热门分区直播 M3U 列表（3 分钟内存缓存） |
 | `GET /bilibili/{room_id}` | B 站直播间解析（默认 `qn=10000` 最高画质，同时兼容 `/bili/{room_id}`） |
+| `GET /tv.m3u` | IPTV 4K / 央视 / 卫视精选列表（每 30 分钟自动并发测活，剔除死链并按延迟排序，自带 EPG） |
+| `GET /tv-ipv6.m3u` | IPTV IPv6 高清源列表（适合家庭 IPv6 网络设备直连） |
 | `GET /healthz` | 健康检查 |
 
 ### 常用查询参数
@@ -40,3 +42,4 @@ docker compose up -d --build
 | `AUTO_PROXY_BLOCKED_UA` | `true` | 检测到 `Lavf`/`ffmpeg`/`curl` 等易被虎牙断流的 UA 时自动流式反代 |
 | `DOUYU_COOKIE_FILE` | `/app/douyu_cookie.txt` | 斗鱼 Cookie 文件路径（热读取） |
 | `DOUYU_DEFAULT_RATE` | `0` | 斗鱼默认清晰度（`0` 为原画） |
+| `IPTV_SOURCES` | 内置双源 | 自定义上游 IPTV M3U 列表（逗号分隔） |

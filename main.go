@@ -159,6 +159,10 @@ func main() {
 	mux.HandleFunc("/bililive.m3u", handleBiliM3U)
 	mux.HandleFunc("/bilibili/", handleBiliRoom)
 	mux.HandleFunc("/bili/", handleBiliRoom)
+	mux.HandleFunc("/tv.m3u", handleTVM3U)
+	mux.HandleFunc("/tv-ipv6.m3u", handleTVIPv6M3U)
+
+	startIPTVScheduler()
 
 	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
