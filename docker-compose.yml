@@ -1,0 +1,15 @@
+services:
+  live-allinone:
+    build: .
+    container_name: live-allinone
+    restart: always
+    ports:
+      - "35455:35455"
+    volumes:
+      - ./douyu_cookie.txt:/app/douyu_cookie.txt:ro
+    environment:
+      - LISTEN_PORT=35455
+      - HUYA_DEFAULT_CDN=AL
+      - AUTO_PROXY_BLOCKED_UA=true
+      - DOUYU_COOKIE_FILE=/app/douyu_cookie.txt
+      - DOUYU_DEFAULT_RATE=0
